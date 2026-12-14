@@ -14,7 +14,18 @@
         });
 
         header.querySelectorAll(".nav-panel a").forEach((link) => {
-            link.addEventListener("click", () => setMenuOpen(false));
+            link.addEventListener("click", () => {
+                setMenuOpen(false);
+
+                if (link.hash && link.pathname.endsWith("index.html")) {
+                    const target = document.querySelector(link.hash);
+                    if (target) {
+                        requestAnimationFrame(() => {
+                            target.scrollIntoView({ behavior: "smooth", block: "start" });
+                        });
+                    }
+                }
+            });
         });
 
         document.addEventListener("click", (event) => {

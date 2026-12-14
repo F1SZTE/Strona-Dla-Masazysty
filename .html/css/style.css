@@ -301,6 +301,20 @@ h2 i {
     margin: auto;
 }
 
+#oferta {
+    scroll-margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    html {
+        scroll-padding-top: 76px;
+    }
+
+    #oferta {
+        scroll-margin-top: 76px;
+    }
+}
+
 .section-heading h2,
 .split-content h2,
 .about-text h1,
@@ -1289,6 +1303,19 @@ footer {
     }
 }   
 @media (max-width: 900px) {
+    body.home-page .navbar.is-menu-open {
+        height: auto;
+        padding: 16px 0 0;
+    }
+
+    body.home-page .navbar.is-menu-open .nav-inner {
+        flex-wrap: wrap;
+    }
+
+    .navbar.is-menu-open .nav-inner {
+        flex-wrap: wrap;
+    }
+
     .navbar .logo {
         display: flex;
     }
@@ -1298,20 +1325,19 @@ footer {
     }
 
     .navbar.is-menu-open .nav-panel {
-        position: absolute;
-        top: calc(100% + 12px);
-        right: 0;
-        left: 0;
+        position: static;
         z-index: 20;
         display: flex;
         flex-direction: column;
         align-items: stretch;
         gap: 18px;
-        padding: 20px;
+        width: 100%;
+        order: 3;
+        margin-top: 16px;
+        padding: 16px 0 24px;
         border: 1px solid #d5e4f1;
         border-radius: 12px;
         background: #fff;
-        box-shadow: 0 16px 40px rgba(16, 43, 73, .16);
     }
 
     .navbar.is-menu-open .nav-panel nav {
@@ -1553,6 +1579,15 @@ body.home-page .cta .button-light {
 }
 
 @media (max-width: 600px) {
+    body.home-page .navbar,
+    body:not(.home-page) .navbar {
+        padding-top: 6px;
+    }
+
+    .navbar .menu-button {
+        transform: translateY(3px);
+    }
+
     body.home-page .home-hero {
         height: 190px;
     }
@@ -2628,6 +2663,26 @@ body.legal-page {
 
 .about-back-link {
     padding-bottom: 32px;
+}
+
+@media (max-width: 600px) {
+    body.home-page .cta-content,
+    .hero-buttons {
+        align-items: center;
+    }
+
+    .button {
+        display: flex;
+        width: max-content;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .contact-back-link,
+    .about-back-link {
+        text-align: center;
+    }
 }
 
 @media (max-width: 600px) {
